@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire, Maman</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        lavender: {
+                            50: '#FAF7FD',
+                            100: '#F2EBF9',
+                            200: '#E3D5F2',
+                        },
+                        navy: {
+                            700: '#27355C',
+                            800: '#1B2544',
+                            900: '#141D38',
+                        },
+                        gold: {
+                            400: '#D8AD48',
+                            500: '#B88A2E',
+                            600: '#966E1E',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Dégradé plein écran : lavande doux, lilas poudré et rose champagne perlé */
+        html, body {
+            min-height: 100%;
+            background: linear-gradient(155deg, #F5F0FA 0%, #F9EAF2 48%, #EDE2F7 100%);
+            color: #141D38;
+            overflow-x: hidden;
+        }
+
+        .bg-pearlescent {
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(249, 234, 242, 0.92) 0%, transparent 45%),
+                radial-gradient(circle at 86% 78%, rgba(237, 226, 247, 0.95) 0%, transparent 50%),
+                radial-gradient(rgba(184, 138, 46, 0.14) 0.85px, transparent 0.85px),
+                linear-gradient(155deg, #F5F0FA 0%, #F9EAF2 48%, #EDE2F7 100%);
+            background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .verse-fade {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .verse-hidden {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        @keyframes unlockPop {
+            0% { transform: scale(1) rotate(0deg); }
+            40% { transform: scale(1.2) rotate(-10deg); }
+            75% { transform: scale(0.96) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .animate-unlock {
+            animation: unlockPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(6px); }
+            65% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes victoryGlow {
+            0%, 100% {
+                box-shadow: 0 0 24px rgba(184, 138, 46, 0.25), 0 14px 32px rgba(20, 29, 56, 0.12);
+            }
+            50% {
+                box-shadow: 0 0 44px rgba(216, 173, 72, 0.55), 0 16px 40px rgba(20, 29, 56, 0.18);
+            }
+        }
+        .victory-halo {
+            animation: victoryGlow 2.3s ease-in-out infinite;
+        }
+
+        #celebration-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500/20 selection:text-navy-900">
+
+    <!-- Canvas plein écran pour confettis et émojis flottants -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <div class="min-h-screen bg-pearlescent py-8 px-4 sm:py-12 sm:px-6">
+        <main class="max-w-xl mx-auto space-y-10">
+
+            <!-- En-tête chaleureux -->
+            <header class="text-center bg-white/95 backdrop-blur-sm border border-lavender-200 rounded-3xl p-8 sm:p-10 shadow-sm reveal active">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lavender-100 border border-lavender-200 text-gold-600 text-xs font-bold tracking-widest uppercase mb-5">
+                    <span>Hommage d'Anniversaire</span>
+                </div>
+
+                <div class="flex justify-center mb-4 text-gold-500" aria-hidden="true">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-navy-900 leading-tight mb-4">
+                    Joyeux Anniversaire, Maman
+                </h1>
+
+                <p class="text-navy-800/90 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
+                    Avec un peu de retard, mais tout mon cœur : je rends grâce à Dieu pour la femme de foi, de douceur et de grâce que tu es.
+                </p>
+
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-6"></div>
+            </header>
+
+            <!-- Coffret à 4 verrous + lecteur Rhodes chaleureux -->
+            <section aria-labelledby="locks-heading" class="bg-white/95 border border-lavender-200 rounded-3xl p-6 sm:p-9 shadow-sm space-y-6 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-lavender-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Paroles & Promesses</span>
+                        <h2 id="locks-heading" class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
+                            4 Verrous de Bénédiction
+                        </h2>
+                    </div>
+
+                    <!-- Lecteur audio Rhodes / piano électrique doux -->
+                    <button
+                        id="rhodes-audio-btn"
+                        type="button"
+                        aria-pressed="false"
+                        class="self-start sm:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-lavender-100 hover:bg-lavender-200 active:scale-[0.98] text-navy-900 text-xs font-bold border border-gold-500/40 transition-all cursor-pointer">
+                        <span id="rhodes-dot" class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                        <span id="rhodes-label">Piano Rhodes doux : Lecture</span>
+                    </button>
+                </div>
+
+                <!-- Compteur de verrous ouverts -->
+                <div class="flex items-center justify-between gap-3 bg-lavender-50 border border-lavender-200 rounded-2xl px-4 py-3">
+                    <p class="text-xs sm:text-sm text-navy-800">
+                        Appuie sur chaque cadenas pour ouvrir une strophe et sa promesse
+                    </p>
+                    <span id="lock-counter" class="text-xs font-bold text-navy-900 bg-gold-400/25 border border-gold-500/40 px-3 py-1 rounded-full shrink-0">
+                        0 / 4 ouverts
+                    </span>
+                </div>
+
+                <!-- Introduction poétique -->
+                <div class="bg-lavender-50/90 border border-lavender-200 rounded-2xl p-5 text-navy-900 italic font-serif text-lg sm:text-xl leading-relaxed text-center">
+                    <p>Dans le rythme des jours qui filent,</p>
+                    <p>Ta foi reste notre ancrage,</p>
+                    <p>Une lumière humble et tranquille</p>
+                    <p>Qui éclaire tout notre passage.</p>
+                </div>
+
+                <!-- 4 cadenas interactifs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Les 4 cadenas du poème">
+                    <button type="button" data-lock-idx="0" aria-pressed="false" class="lock-item flex flex-col items-center justify-center p-3.5 rounded-2xl border border-lavender-200 bg-lavender-50 hover:bg-lavender-100 text-navy-800 transition-all cursor-pointer">
+                        <span class="lock-svg text-gold-600 mb-1.5" aria-hidden="true"></span>
+                        <span class="lock-state text-[10px] font-bold uppercase tracking-widest text-navy-700/75">Verrou I • Fermé</span>
+                        <span class="font-serif font-bold text-base mt-0.5 text-center">Amour Éternel</span>
+                    </button>
+
+                    <button type="button" data-lock-idx="1" aria-pressed="false" class="lock-item flex flex-col items-center justify-center p-3.5 rounded-2xl border border-lavender-200 bg-lavender-50 hover:bg-lavender-100 text-navy-800 transition-all cursor-pointer">
+                        <span class="lock-svg text-gold-600 mb-1.5" aria-hidden="true"></span>
+                        <span class="lock-state text-[10px] font-bold uppercase tracking-widest text-navy-700/75">Verrou II • Fermé</span>
+                        <span class="font-serif font-bold text-base mt-0.5 text-center">Protection</span>
+                    </button>
+
+                    <button type="button" data-lock-idx="2" aria-pressed="false" class="lock-item flex flex-col items-center justify-center p-3.5 rounded-2xl border border-lavender-200 bg-lavender-50 hover:bg-lavender-100 text-navy-800 transition-all cursor-pointer">
+                        <span class="lock-svg text-gold-600 mb-1.5" aria-hidden="true"></span>
+                        <span class="lock-state text-[10px] font-bold uppercase tracking-widest text-navy-700/75">Verrou III • Fermé</span>
+                        <span class="font-serif font-bold text-base mt-0.5 text-center">Faveur & Grâce</span>
+                    </button>
+
+                    <button type="button" data-lock-idx="3" aria-pressed="false" class="lock-item flex flex-col items-center justify-center p-3.5 rounded-2xl border border-lavender-200 bg-lavender-50 hover:bg-lavender-100 text-navy-800 transition-all cursor-pointer">
+                        <span class="lock-svg text-gold-600 mb-1.5" aria-hidden="true"></span>
+                        <span class="lock-state text-[10px] font-bold uppercase tracking-widest text-navy-700/75">Verrou IV • Fermé</span>
+                        <span class="font-serif font-bold text-base mt-0.5 text-center">Force Divine</span>
+                    </button>
+                </div>
+
+                <!-- Carte de révélation du verrou sélectionné -->
+                <div id="lock-stage" class="verse-fade bg-gradient-to-br from-lavender-50 to-white border border-gold-500/50 rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="lock-stage-badge" class="text-xs font-bold uppercase tracking-widest text-gold-600">
+                            Sélectionne un verrou pour lire la strophe
+                        </span>
+                        <button id="unlock-all-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 bg-lavender-100 hover:bg-lavender-200 px-3.5 py-1.5 rounded-full border border-lavender-200 transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 017.75-1.5M5 11h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2z"/>
+                            </svg>
+                            <span id="unlock-all-label">Tout déverrouiller</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white border-l-4 border-gold-500 rounded-r-xl p-4 shadow-2xs">
+                        <p id="lock-stage-verse" class="font-serif italic text-lg sm:text-xl text-navy-900 leading-snug">
+                            « Je t'aime d'un amour éternel ; c'est pourquoi je te conserve ma bonté. »
+                        </p>
+                        <span id="lock-stage-ref" class="block text-xs font-bold text-gold-600 uppercase tracking-wider mt-1.5">
+                            Jérémie 31:3
+                        </span>
+                    </div>
+
+                    <div id="lock-stage-stanza" class="pl-2 space-y-1 text-navy-800 text-base sm:text-[17px] leading-relaxed">
+                        <p>De toute éternité, le Père t'a aimée,</p>
+                        <p>Sa tendresse fidèle accompagne tes pas,</p>
+                        <p>Et sa grâce demeure ta douce paix en bas.</p>
+                    </div>
+                </div>
+
+                <!-- Poème complet dépliable -->
+                <div id="full-poem-panel" class="hidden space-y-6 pt-4 border-t border-lavender-200 text-navy-800 text-base sm:text-[17px] leading-relaxed">
+                    <div class="space-y-3">
+                        <div class="bg-lavender-50 border-l-4 border-gold-500 rounded-r-2xl p-4">
+                            <p class="font-serif italic text-lg text-navy-900">« Je t'aime d'un amour éternel ; c'est pourquoi je te conserve ma bonté. »</p>
+                            <span class="block text-xs font-bold text-gold-600 uppercase mt-1">Jérémie 31:3</span>
+                        </div>
+                        <div class="pl-2 space-y-1">
+                            <p>De toute éternité, le Père t'a aimée,</p>
+                            <p>Sa tendresse fidèle accompagne tes pas,</p>
+                            <p>Et sa grâce demeure ta douce paix en bas.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-lavender-50 border-l-4 border-gold-500 rounded-r-2xl p-4">
+                            <p class="font-serif italic text-lg text-navy-900">« Car il ordonnera à ses anges de te garder dans toutes tes voies. »</p>
+                            <span class="block text-xs font-bold text-gold-600 uppercase mt-1">Psaume 91:11</span>
+                        </div>
+                        <div class="pl-2 space-y-1">
+                            <p>Quand l'heure est incertaine ou que le vent s'élève,</p>
+                            <p>Sa garde veille sur toi sans jamais s'endormir,</p>
+                            <p>Et soutient chacun de tes pas vers l'avenir.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-lavender-50 border-l-4 border-gold-500 rounded-r-2xl p-4">
+                            <p class="font-serif italic text-lg text-navy-900">« Que l'Éternel fasse luire sa face sur toi et qu'il t'accorde sa grâce. »</p>
+                            <span class="block text-xs font-bold text-gold-600 uppercase mt-1">Nombres 6:25</span>
+                        </div>
+                        <div class="pl-2 space-y-1">
+                            <p>Même lorsque le temps s'étire en retard,</p>
+                            <p>Ta valeur ne s'efface ni ne perd son éclat ;</p>
+                            <p>Que sa faveur rayonne sur tout ce que tu as.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-lavender-50 border-l-4 border-gold-500 rounded-r-2xl p-4">
+                            <p class="font-serif italic text-lg text-navy-900">« Ceux qui se confient en l'Éternel renouvellent leur force. »</p>
+                            <span class="block text-xs font-bold text-gold-600 uppercase mt-1">Ésaïe 40:31</span>
+                        </div>
+                        <div class="pl-2 space-y-1">
+                            <p>Que chaque saison nouvelle t'apporte du repos,</p>
+                            <p>Une force fraîche comme l'aigle qui s'élève,</p>
+                            <p>Et la joie de marcher dans ce que Dieu achève.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grande carte finale taquine : requête dépôt TMoney 10 000 FCFA -->
+            <section aria-labelledby="tmoney-title" class="sm:-mx-7 bg-gradient-to-b from-white via-[#FCF9FE] to-lavender-50 border-2 border-gold-500/75 rounded-[2rem] p-7 sm:p-11 shadow-xl space-y-6 relative overflow-hidden reveal">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400"></div>
+
+                <div class="text-center space-y-3">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-900 text-gold-400 text-xs font-bold uppercase tracking-widest">
+                        <span>Requête Spéciale • Ton Fils Taquin</span>
+                    </span>
+
+                    <h2 id="tmoney-title" class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+                        Un petit geste pour ton fils préféré ? 😌
+                    </h2>
+
+                    <p class="text-navy-900 text-lg sm:text-xl leading-relaxed max-w-lg mx-auto pt-1">
+                        Maman, après toutes ces belles paroles, tu ne vas pas refuser un dépôt de
+                        <span class="font-bold bg-gold-400/25 px-2 py-0.5 rounded-lg underline decoration-gold-500 decoration-2 underline-offset-4">10 000 FCFA sur TMoney</span>
+                        à ton fils chéri ? 🥺🥲🙏
+                    </p>
+                </div>
+
+                <!-- Message taquin progressif -->
+                <div id="taunt-slot" class="min-h-[54px] flex items-center justify-center px-3">
+                    <p id="taunt-bubble" class="hidden text-center font-serif italic text-xl sm:text-2xl font-bold text-navy-900 bg-lavender-100 border border-gold-500/50 px-5 py-2.5 rounded-2xl shadow-2xs"></p>
+                </div>
+
+                <!-- Zone de jeu : bouton Oui grandissant + bouton Non fuyant et rétrécissant -->
+                <div id="choice-arena" class="relative w-full min-h-[260px] sm:min-h-[280px] bg-gradient-to-br from-lavender-50 to-lavender-100/80 border-2 border-dashed border-gold-500/55 rounded-3xl p-6 flex flex-col items-center justify-center overflow-hidden select-none">
+                    <button
+                        id="yes-tmoney-btn"
+                        type="button"
+                        style="transform: scale(1); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;"
+                        class="z-10 inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg cursor-pointer">
+                        <span>Oui, avec joie ! 💸</span>
+                    </button>
+
+                    <button
+                        id="no-tmoney-btn"
+                        type="button"
+                        style="transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s ease, opacity 0.22s ease;"
+                        class="mt-5 z-20 inline-flex items-center justify-center bg-white hover:bg-lavender-100 text-navy-800 border border-lavender-200 font-semibold px-6 py-3 rounded-xl shadow-xs cursor-pointer">
+                        Non
+                    </button>
+
+                    <p id="no-vanished-note" class="hidden mt-5 text-sm sm:text-base font-bold text-gold-600 text-center italic px-4">
+                        Le bouton « Non » a fini par disparaître... il ne reste plus que « Oui » ! 😂👇
+                    </p>
+                </div>
+
+                <!-- Message de victoire final -->
+                <div id="tmoney-victory" class="hidden p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 border-2 border-gold-400 text-center space-y-3 victory-halo">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-400/20 border border-gold-400/50 text-3xl mx-auto">
+                        😁
+                    </div>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 leading-tight">
+                        Voilà 😁 tu en as mis du temps !
+                    </p>
+                    <p class="text-base sm:text-lg text-lavender-50 max-w-md mx-auto">
+                        Que le Seigneur te bénisse abondamment Maman ! Je t'aime très fort 🙏❤️
+                    </p>
+                </div>
+            </section>
+
+            <!-- Pied de page -->
+            <footer class="text-center pt-2 pb-8 space-y-2 reveal">
+                <div class="w-12 h-0.5 bg-gold-500/60 mx-auto"></div>
+                <p class="font-serif italic text-2xl sm:text-3xl text-navy-900">
+                    Avec tout mon affection, ton fils
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Révélation au défilement
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach((el) => observer.observe(el));
+
+            // 2. Lecteur Rhodes / piano électrique doux (Web Audio API avec filtre passe-bas ~800Hz + écho léger)
+            const audioBtn = document.getElementById('rhodes-audio-btn');
+            const audioLabel = document.getElementById('rhodes-label');
+            const audioDot = document.getElementById('rhodes-dot');
+
+            let audioCtx = null;
+            let masterGain = null;
+            let rhodesFilter = null;
+            let delayNode = null;
+            let loopTimer = null;
+            let isRhodesPlaying = false;
+            let stepIndex = 0;
+
+            // Progression d'accords doux en Fa majeur / Ré mineur / Sib majeur / Do majeur (fréquences graves & chaudes)
+            const rhodesPattern = [
+                { notes: [174.61, 220.00, 261.63, 329.63], arp: 174.61 }, // Fmaj7
+                { notes: [146.83, 220.00, 261.63, 349.23], arp: 146.83 }, // Dm7
+                { notes: [116.54, 174.61, 220.00, 293.66], arp: 116.54 }, // Bbmaj7
+                { notes: [130.81, 196.00, 246.94, 329.63], arp: 130.81 }  // C6/9
+            ];
+
+            function initRhodesGraph() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                // Filtre passe-bas chaud (~820 Hz) pour une sonorité feutrée type Rhodes
+                rhodesFilter = audioCtx.createBiquadFilter();
+                rhodesFilter.type = 'lowpass';
+                rhodesFilter.frequency.setValueAtTime(820, audioCtx.currentTime);
+                rhodesFilter.Q.setValueAtTime(1.1, audioCtx.currentTime);
+
+                // Léger écho / ambiance douce
+                delayNode = audioCtx.createDelay(1.0);
+                delayNode.delayTime.setValueAtTime(0.34, audioCtx.currentTime);
+
+                const feedbackGain = audioCtx.createGain();
+                feedbackGain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+
+                const wetGain = audioCtx.createGain();
+                wetGain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.55, audioCtx.currentTime);
+
+                rhodesFilter.connect(masterGain);
+                rhodesFilter.connect(delayNode);
+                delayNode.connect(feedbackGain);
+                feedbackGain.connect(delayNode);
+                delayNode.connect(wetGain);
+                wetGain.connect(masterGain);
+                masterGain.connect(audioCtx.destination);
+            }
+
+            function triggerRhodesTone(freq, duration, peakGain, isBass) {
+                if (!audioCtx || !rhodesFilter) return;
+                const now = audioCtx.currentTime;
+
+                const carrier = audioCtx.createOscillator();
+                const tine = audioCtx.createOscillator();
+                const env = audioCtx.createGain();
+
+                carrier.type = 'sine';
+                carrier.frequency.setValueAtTime(freq, now);
+
+                // Harmonique douce d'octave supérieure (tine de Rhodes très atténuée)
+                tine.type = isBass ? 'sine' : 'triangle';
+                tine.frequency.setValueAtTime(freq * 2, now);
+
+                const tineGain = audioCtx.createGain();
+                tineGain.gain.setValueAtTime(isBass ? 0.04 : 0.12, now);
+                tineGain.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(duration, 0.9));
+
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(peakGain, now + 0.045);
+                env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                carrier.connect(env);
+                tine.connect(tineGain);
+                tineGain.connect(env);
+                env.connect(rhodesFilter);
+
+                carrier.start(now);
+                tine.start(now);
+                carrier.stop(now + duration + 0.05);
+                tine.stop(now + duration + 0.05);
+            }
+
+            function playChordStep() {
+                if (!isRhodesPlaying) return;
+                const chord = rhodesPattern[stepIndex % rhodesPattern.length];
+                // Nappe grave d'accord
+                chord.notes.forEach((freq, idx) => {
+                    const gain = idx === 0 ? 0.14 : 0.085;
+                    setTimeout(() => {
+                        if (isRhodesPlaying) triggerRhodesTone(freq, 2.3, gain, idx === 0);
+                    }, idx * 85);
+                });
+                // Note basse / arpège doux à mi-mesure
+                setTimeout(() => {
+                    if (isRhodesPlaying) triggerRhodesTone(chord.arp * 1.5, 1.4, 0.075, false);
+                }, 1150);
+
+                stepIndex++;
+            }
+
+            async function toggleRhodesAudio() {
+                initRhodesGraph();
+                if (audioCtx.state === 'suspended') {
+                    await audioCtx.resume();
+                }
+
+                if (!isRhodesPlaying) {
+                    isRhodesPlaying = true;
+                    audioBtn.setAttribute('aria-pressed', 'true');
+                    audioLabel.textContent = 'Piano Rhodes doux : Pause';
+                    audioDot.classList.add('animate-ping');
+                    playChordStep();
+                    loopTimer = setInterval(playChordStep, 2300);
+                } else {
+                    isRhodesPlaying = false;
+                    clearInterval(loopTimer);
+                    audioBtn.setAttribute('aria-pressed', 'false');
+                    audioLabel.textContent = 'Piano Rhodes doux : Lecture';
+                    audioDot.classList.remove('animate-ping');
+                }
+            }
+
+            audioBtn.addEventListener('click', toggleRhodesAudio);
+            audioBtn.addEventListener('touchstart', () => {
+                initRhodesGraph();
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }, { passive: true });
+
+            // 3. Quatre verrous interactifs + poème complet
+            const lockEntries = [
+                {
+                    numeral: 'Verrou I',
+                    badge: 'Verrou I ouvert • Amour Éternel',
+                    verse: '« Je t\'aime d\'un amour éternel ; c\'est pourquoi je te conserve ma bonté. »',
+                    ref: 'Jérémie 31:3',
+                    stanza: [
+                        'De toute éternité, le Père t\'a aimée,',
+                        'Sa tendresse fidèle accompagne tes pas,',
+                        'Et sa grâce demeure ta douce paix en bas.'
+                    ]
+                },
+                {
+                    numeral: 'Verrou II',
+                    badge: 'Verrou II ouvert • Protection',
+                    verse: '« Car il ordonnera à ses anges de te garder dans toutes tes voies. »',
+                    ref: 'Psaume 91:11',
+                    stanza: [
+                        'Quand l\'heure est incertaine ou que le vent s\'élève,',
+                        'Sa garde veille sur toi sans jamais s\'endormir,',
+                        'Et soutient chacun de tes pas vers l\'avenir.'
+                    ]
+                },
+                {
+                    numeral: 'Verrou III',
+                    badge: 'Verrou III ouvert • Faveur & Grâce',
+                    verse: '« Que l\'Éternel fasse luire sa face sur toi et qu\'il t\'accorde sa grâce. »',
+                    ref: 'Nombres 6:25',
+                    stanza: [
+                        'Même lorsque le temps s\'étire en retard,',
+                        'Ta valeur ne s\'efface ni ne perd son éclat ;',
+                        'Que sa faveur rayonne sur tout ce que tu as.'
+                    ]
+                },
+                {
+                    numeral: 'Verrou IV',
+                    badge: 'Verrou IV ouvert • Force Divine',
+                    verse: '« Ceux qui se confient en l\'Éternel renouvellent leur force. »',
+                    ref: 'Ésaïe 40:31',
+                    stanza: [
+                        'Que chaque saison nouvelle t\'apporte du repos,',
+                        'Une force fraîche comme l\'aigle qui s\'élève,',
+                        'Et la joie de marcher dans ce que Dieu achève.'
+                    ]
+                }
+            ];
+
+            const closedLockIcon = `
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            `;
+            const openLockIcon = `
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 11V7a4 4 0 017.75-1.5M5 11h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2z"/>
+                </svg>
+            `;
+
+            const lockOpenStates = [false, false, false, false];
+            let currentLockIdx = -1;
+
+            const lockButtons = document.querySelectorAll('.lock-item');
+            const lockCounter = document.getElementById('lock-counter');
+            const lockStage = document.getElementById('lock-stage');
+            const lockStageBadge = document.getElementById('lock-stage-badge');
+            const lockStageVerse = document.getElementById('lock-stage-verse');
+            const lockStageRef = document.getElementById('lock-stage-ref');
+            const lockStageStanza = document.getElementById('lock-stage-stanza');
+            const unlockAllBtn = document.getElementById('unlock-all-btn');
+            const unlockAllLabel = document.getElementById('unlock-all-label');
+            const fullPoemPanel = document.getElementById('full-poem-panel');
+
+            function renderLocks(popIdx = -1) {
+                const openCount = lockOpenStates.filter(Boolean).length;
+                lockCounter.textContent = `${openCount} / 4 ouverts`;
+
+                lockButtons.forEach((btn, idx) => {
+                    const isOpen = lockOpenStates[idx];
+                    const isSelected = idx === currentLockIdx;
+                    const svgHolder = btn.querySelector('.lock-svg');
+                    const stateText = btn.querySelector('.lock-state');
+
+                    svgHolder.innerHTML = isOpen ? openLockIcon : closedLockIcon;
+                    stateText.textContent = isOpen ? `${lockEntries[idx].numeral} • Ouvert` : `${lockEntries[idx].numeral} • Fermé`;
+
+                    btn.setAttribute('aria-pressed', String(isOpen));
+                    btn.classList.remove(
+                        'border-2', 'border-gold-500', 'bg-navy-900', 'text-lavender-50', 'shadow-sm',
+                        'border', 'border-gold-500/60', 'bg-lavender-100', 'text-navy-900',
+                        'border-lavender-200', 'bg-lavender-50', 'hover:bg-lavender-100', 'text-navy-800'
+                    );
+
+                    if (isSelected) {
+                        btn.classList.add('border-2', 'border-gold-500', 'bg-navy-900', 'text-lavender-50', 'shadow-sm');
+                        svgHolder.className = 'lock-svg text-gold-400 mb-1.5' + (idx === popIdx ? ' animate-unlock' : '');
+                        stateText.className = 'lock-state text-[10px] font-bold uppercase tracking-widest text-gold-400';
+                    } else if (isOpen) {
+                        btn.classList.add('border', 'border-gold-500/60', 'bg-lavender-100', 'text-navy-900');
+                        svgHolder.className = 'lock-svg text-gold-600 mb-1.5' + (idx === popIdx ? ' animate-unlock' : '');
+                        stateText.className = 'lock-state text-[10px] font-bold uppercase tracking-widest text-gold-600';
+                    } else {
+                        btn.classList.add('border', 'border-lavender-200', 'bg-lavender-50', 'hover:bg-lavender-100', 'text-navy-800');
+                        svgHolder.className = 'lock-svg text-gold-600 mb-1.5';
+                        stateText.className = 'lock-state text-[10px] font-bold uppercase tracking-widest text-navy-700/75';
+                    }
+                });
+            }
+
+            lockButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-lock-idx'));
+                    const wasClosed = !lockOpenStates[idx];
+                    lockOpenStates[idx] = true;
+                    currentLockIdx = idx;
+
+                    if (!fullPoemPanel.classList.contains('hidden')) {
+                        fullPoemPanel.classList.add('hidden');
+                        lockStage.classList.remove('hidden');
+                        unlockAllLabel.textContent = 'Tout déverrouiller';
+                    }
+
+                    renderLocks(wasClosed ? idx : -1);
+
+                    lockStage.classList.add('verse-hidden');
+                    setTimeout(() => {
+                        const item = lockEntries[idx];
+                        lockStageBadge.textContent = item.badge;
+                        lockStageVerse.textContent = item.verse;
+                        lockStageRef.textContent = item.ref;
+                        lockStageStanza.innerHTML = item.stanza.map((line) => `<p>${line}</p>`).join('');
+                        lockStage.classList.remove('verse-hidden');
+                    }, 180);
+                });
+            });
+
+            unlockAllBtn.addEventListener('click', () => {
+                for (let i = 0; i < lockOpenStates.length; i++) {
+                    lockOpenStates[i] = true;
+                }
+                if (currentLockIdx === -1) currentLockIdx = 0;
+                renderLocks();
+
+                const willOpenFull = fullPoemPanel.classList.contains('hidden');
+                if (willOpenFull) {
+                    fullPoemPanel.classList.remove('hidden');
+                    unlockAllLabel.textContent = 'Réduire le poème';
+                } else {
+                    fullPoemPanel.classList.add('hidden');
+                    unlockAllLabel.textContent = 'Tout déverrouiller';
+                }
+            });
+
+            renderLocks();
+
+            // 4. Carte finale taquine TMoney (10 000 FCFA)
+            const choiceArena = document.getElementById('choice-arena');
+            const yesBtn = document.getElementById('yes-tmoney-btn');
+            const noBtn = document.getElementById('no-tmoney-btn');
+            const tauntBubble = document.getElementById('taunt-bubble');
+            const noVanishedNote = document.getElementById('no-vanished-note');
+            const victoryBox = document.getElementById('tmoney-victory');
+
+            const taunts = [
+                'Es-tu vraiment sûre ? 🤔',
+                'Es-tu certaine maman ? 🥺',
+                'Réfléchis encore un peu... 🙏',
+                'Allez, c\'est ton fils préféré qui demande 🥲',
+                'Le bouton « Non » commence à fatiguer... 👀'
+            ];
+
+            const shrinkFactors = [0.82, 0.64, 0.46, 0.30, 0.16];
+            const fadeFactors = [0.9, 0.76, 0.58, 0.38, 0.22];
+            let evadeCount = 0;
+            let lastEvadeStamp = 0;
+
+            function displayTaunt(message) {
+                tauntBubble.textContent = message;
+                tauntBubble.classList.remove('hidden', 'animate-pop');
+                void tauntBubble.offsetWidth;
+                tauntBubble.classList.add('animate-pop');
+            }
+
+            function handleNoEvade(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                const now = Date.now();
+                if (now - lastEvadeStamp < 130) return;
+                lastEvadeStamp = now;
+
+                if (evadeCount >= shrinkFactors.length) {
+                    displayTaunt('Trop tard, le « Non » s\'est envolé ! 😂');
+                    noBtn.style.opacity = '0';
+                    noBtn.style.transform = 'scale(0)';
+                    noBtn.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        noBtn.classList.add('hidden');
+                        noVanishedNote.classList.remove('hidden');
+                        noVanishedNote.classList.add('animate-pop');
+                    }, 200);
+                    return;
+                }
+
+                displayTaunt(taunts[evadeCount]);
+
+                const scale = shrinkFactors[evadeCount];
+                const opacity = fadeFactors[evadeCount];
+                evadeCount++;
+
+                // Le bouton Oui grandit progressivement à chaque tentative sur Non
+                const yesGrowth = Math.min(1 + evadeCount * 0.085, 1.45);
+                yesBtn.style.transform = `scale(${yesGrowth})`;
+
+                const arenaBox = choiceArena.getBoundingClientRect();
+                const btnW = noBtn.offsetWidth || 80;
+                const btnH = noBtn.offsetHeight || 44;
+                const margin = 16;
+
+                const maxLeft = Math.max(margin, arenaBox.width - btnW - margin);
+                const maxTop = Math.max(margin, arenaBox.height - btnH - margin);
+
+                const nextLeft = Math.floor(Math.random() * (maxLeft - margin + 1)) + margin;
+                const nextTop = Math.floor(Math.random() * (maxTop - margin + 1)) + margin;
+
+                noBtn.classList.remove('mt-5');
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${nextLeft}px`;
+                noBtn.style.top = `${nextTop}px`;
+                noBtn.style.transform = `scale(${scale})`;
+                noBtn.style.opacity = `${opacity}`;
+            }
+
+            noBtn.addEventListener('mouseenter', handleNoEvade);
+            noBtn.addEventListener('touchstart', handleNoEvade, { passive: false });
+            noBtn.addEventListener('click', handleNoEvade);
+
+            // 5. Confettis dorés/multicolores + émojis flottants au clic sur Oui
+            function launchCelebration() {
+                const canvas = document.getElementById('celebration-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colors = ['#D8AD48', '#B88A2E', '#10B981', '#F43F5E', '#8B5CF6', '#FDE68A'];
+                const emojis = ['😁', '🎉', '💸', '🙏', '❤️', '✨'];
+
+                const confettis = [];
+                const floaters = [];
+
+                const cx = canvas.width / 2;
+                const cy = canvas.height * 0.6;
+
+                for (let i = 0; i < 115; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 9 + 3.5;
+                    confettis.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 4.5,
+                        gravity: 0.22,
+                        size: Math.random() * 8 + 5,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        angle: Math.random() * 360,
+                        spin: Math.random() * 10 - 5
+                    });
+                }
+
+                for (let i = 0; i < 36; i++) {
+                    floaters.push({
+                        x: Math.random() * canvas.width,
+                        y: canvas.height + Math.random() * 180,
+                        symbol: emojis[Math.floor(Math.random() * emojis.length)],
+                        fontSize: Math.random() * 12 + 22,
+                        riseSpeed: Math.random() * 2.4 + 1.8,
+                        drift: Math.random() * 1.6 - 0.8,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                let frame = 0;
+                function tick() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    frame++;
+
+                    confettis.forEach((p) => {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.angle * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += p.gravity;
+                        p.vx *= 0.985;
+                        p.angle += p.spin;
+                    });
+
+                    floaters.forEach((f) => {
+                        ctx.font = `${f.fontSize}px sans-serif`;
+                        ctx.fillText(f.symbol, f.x + Math.sin(f.phase) * 14, f.y);
+                        f.y -= f.riseSpeed;
+                        f.x += f.drift;
+                        f.phase += 0.05;
+                    });
+
+                    if (frame < 230) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+
+                tick();
+            }
+
+            yesBtn.addEventListener('click', () => {
+                noBtn.classList.add('hidden');
+                noVanishedNote.classList.add('hidden');
+                tauntBubble.classList.add('hidden');
+                yesBtn.style.transform = 'scale(1.06)';
+                yesBtn.innerHTML = '<span>Validé avec le sourire ! 😁💸</span>';
+
+                victoryBox.classList.remove('hidden', 'animate-pop');
+                void victoryBox.offsetWidth;
+                victoryBox.classList.add('animate-pop');
+                launchCelebration();
+            });
+        });
+    </script>
+</body>
+</html>
